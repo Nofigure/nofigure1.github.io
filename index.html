@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>クソゲー迷路プロジェクト — 進捗紹介</title>
+  <meta name="description" content="インディーゲーム『クソゲー迷路プロジェクト』の開発進捗、スクリーンショット、ダウンロード、開発日誌を紹介するサイトです。" />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#111827;
+      --accent:#ff6b6b;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:12px;
+      --mono: 'Segoe UI Mono', 'Noto Sans JP', monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Noto Sans JP', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(34,197,94,0.03), transparent),
+                  linear-gradient(180deg, rgba(7,10,23,1) 0%, rgba(15,23,42,1) 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    .container{max-width:1100px;margin:0 auto}
+
+    header{
+      display:flex;align-items:center;gap:16px;padding:18px 0 24px;
+    }
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb86b);
+      display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--mono);
+      color:#08111a;box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+    h1{font-size:1.6rem;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:20px}
+
+    /* Left column */
+    .card{background:linear-gradient(180deg,var(--card), rgba(17,24,39,0.9));padding:18px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(3,7,18,0.6)}
+    .hero{display:flex;gap:16px;align-items:flex-start}
+    .hero .preview{flex:1;background:linear-gradient(180deg,#071024, #0b1220);height:250px;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .preview .mock{font-family:var(--mono);opacity:0.08;font-size:8rem;transform:rotate(-12deg)}
+    .meta{width:260px}
+    .meta h2{margin:0 0 6px}
+    .meta .small{color:var(--muted);font-size:0.9rem}
+
+    /* Progress bar */
+    .progress-wrap{margin-top:12px}
+    .progress{height:14px;background:var(--glass-2);border-radius:10px;overflow:hidden}
+    .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffb86b);width:56%;transition:width .6s ease}
+    .progress-label{display:flex;justify-content:space-between;margin-top:8px;font-size:0.9rem;color:var(--muted)}
+
+    /* Timeline */
+    .timeline{margin-top:18px}
+    .timeline-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .timeline-item:last-child{border-bottom:0}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex:0 0 12px;margin-top:6px}
+    .ti-content{flex:1}
+    .ti-content h3{margin:0;font-size:1rem}
+    .ti-content p{margin:6px 0 0;color:var(--muted);font-size:0.92rem}
+
+    /* Right column */
+    aside .card{position:sticky;top:24px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .stat{background:var(--glass);padding:10px;border-radius:10px;text-align:center}
+    .stat .num{font-weight:700;font-size:1.1rem}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn{flex:1;padding:10px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;color:#07111a;background:linear-gradient(90deg,#fff,#ffdcdc);display:inline-block}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .thumb{height:72px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.85rem}
+
+    footer{margin-top:26px;color:var(--muted);font-size:0.9rem;text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){main{grid-template-columns:1fr}aside{order:2}header{flex-direction:column;align-items:flex-start}.meta{width:auto}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">KMP</div>
+      <div>
+        <h1>クソゲー迷路プロジェクト</h1>
+        <p class="lead">バグも味。あ迷路と笑いを量産するインディー開発日誌</p>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card hero">
+          <div class="preview" aria-hidden="true">
+            <div class="mock">迷路</div>
+            <!-- ここに実際のスクリーンショット画像を配置 -->
+          </div>
+          <aside class="meta">
+            <h2>最新ビルド: v0.3.1</h2>
+            <div class="small">最終更新: 2025-11-28</div>
+            <div class="progress-wrap">
+              <div class="progress" aria-hidden="true"><span style="width:56%"></span></div>
+              <div class="progress-label"><span>実装率</span><span>56%</span></div>
+            </div>
+            <div class="actions">
+              <a class="btn" href="#download">ダウンロード</a>
+              <a class="btn" href="#changelog">変更履歴</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="card timeline" id="changelog">
+          <h2>開発日誌 / 変更履歴</h2>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="ti-content">
+              <h3>2025-11-28 — v0.3.1 リリース</h3>
+              <p>敵のAI改善、罠の挙動修正、そしてランダム生成ロジックの安定化。バグ多数（仕様）</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="ti-content">
+              <h3>2025-10-18 — マップの基礎実装</h3>
+              <p>セルベースのマップ、プレイヤー移動と衝突判定を追加。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="ti-content">
+              <h3>2025-09-02 — プロジェクト開始</h3>
+              <p>プロトタイプ作成、コンセプト設計、初期アートワーク。</p>
+            </div>
+          </div>
+
+          <p style="margin-top:12px;color:var(--muted);font-size:0.95rem">もっと古いログや詳しい技術メモは <a href="#" style="color:var(--accent);text-decoration:underline">開発ブログ</a> を参照してください。</p>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>技術ノート</h2>
+          <p class="small">このプロジェクトは主に Unity (C#) で制作しています。現在フォーカスしているポイント:</p>
+          <ul class="small" style="margin:8px 0 0;padding-left:18px;color:var(--muted)">
+            <li>ランダム迷路生成（深さ優先探索＋分岐制御）</li>
+            <li>パフォーマンス最適化（モバイル対応）</li>
+            <li>ユニークな『クソゲー要素』の演出（あえての理不尽ギミック）</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>ステータス</h3>
+          <div class="stats" style="margin-top:10px">
+            <div class="stat"><div class="num">v0.3.1</div><div class="small">最新ビルド</div></div>
+            <div class="stat"><div class="num">56%</div><div class="small">実装度</div></div>
+            <div class="stat"><div class="num">2</div><div class="small">主要プラットフォーム</div></div>
+            <div class="stat"><div class="num">7</div><div class="small">未解決バグ</div></div>
+          </div>
+
+          <div class="card" style="margin-top:12px;padding:12px">
+            <h4>スクリーンショット</h4>
+            <div class="gallery">
+              <div class="thumb">ss01.png</div>
+              <div class="thumb">ss02.png</div>
+              <div class="thumb">ss03.png</div>
+            </div>
+            <a href="#" style="display:block;margin-top:10px;text-align:center;color:var(--accent);text-decoration:underline">ギャラリーをもっと見る</a>
+          </div>
+
+          <div class="card" style="margin-top:12px;padding:12px">
+            <h4 id="download">ダウンロード / ビルド</h4>
+            <p class="small">テストビルドを配布中。利用条件: 非商用のみ（個人テスト）。</p>
+            <a class="btn" href="#" style="margin-top:8px;display:block">ビルドを入手</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>連絡先</h4>
+          <p class="small">Twitter: <a href="#" style="color:var(--accent);text-decoration:underline">@kuso_maze</a></p>
+          <p class="small">問い合わせ: <a href="mailto:dev@example.com" style="color:var(--accent);text-decoration:underline">dev@example.com</a></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © クソゲー迷路プロジェクト — 開発日誌 &middot; すべての権利は保留。バグによる笑いは保証されません。
+    </footer>
+  </div>
+</body>
+</html>
